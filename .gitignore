@@ -4,3 +4,8 @@ __pycache__/
 .env
 database.db
 .pytest_cache/
+
+terraform/.terraform/
+terraform/terraform.tfstate
+terraform/terraform.tfstate.backup
+terraform/crash.log
