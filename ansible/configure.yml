@@ -1,0 +1,74 @@
+
+---
+- name: Configure and Deploy Expense Tracker
+  hosts: local
+  connection: local
+  gather_facts: false
+
+  vars:
+    project_dir: "{{ playbook_dir }}/.."
+
+  tasks:
+    - name: Check Minikube status
+      ansible.builtin.command:
+        cmd: minikube status
+      register: minikube_status
+      changed_when: false
+
+    - name: Display Minikube status
+      ansible.builtin.debug:
+        var: minikube_status.stdout_lines
+
+    - name: Check Kubernetes nodes
+      ansible.builtin.command:
+        cmd: kubectl get nodes
+      register: node_status
+      changed_when: false
+
+    - name: Display Kubernetes nodes
+      ansible.builtin.debug:
+        var: node_status.stdout_lines
+
+    - name: Apply Expense Tracker deployment
+      ansible.builtin.command:
+        cmd: kubectl apply -f k8s/deployment.yaml
+        chdir: "{{ project_dir }}"
+      register: deployment_result
+      changed_when: "'configured' in deployment_result.stdout or 'created' in deployment_result.stdout"
+
+    - name: Apply Expense Tracker service
+      ansible.builtin.command:
+        cmd: kubectl apply -f k8s/service.yaml
+        chdir: "{{ project_dir }}"
+      register: service_result
+      changed_when: "'configured' in service_result.stdout or 'created' in service_result.stdout"
+
+    - name: Wait for application rollout
+      ansible.builtin.command:
+        cmd: kubectl rollout status deployment/expense-tracker --timeout=180s
+      register: rollout_result
+      changed_when: false
+
+    - name: Display deployment result
+      ansible.builtin.debug:
+        var: rollout_result.stdout
+
+    - name: Get running application pods
+      ansible.builtin.command:
+        cmd: kubectl get pods -l app=expense-tracker
+      register: pod_result
+      changed_when: false
+
+    - name: Display running pods
+      ansible.builtin.debug:
+        var: pod_result.stdout_lines
+
+    - name: Verify application service
+      ansible.builtin.command:
+        cmd: kubectl get service expense-tracker-service
+      register: service_status
+      changed_when: false
+
+    - name: Display service status
+      ansible.builtin.debug:
+        var: service_status.stdout_lines
