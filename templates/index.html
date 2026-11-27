@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpenseTrack | Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>ExpenseTrack</h2>
+
+    <p class="menu-title">MENU</p>
+
+    <a class="active" href="/">Dashboard</a>
+    <a href="#transactions">Transactions</a>
+    <a href="#analytics">Analytics</a>
+    <a href="#add-expense">Add Expense</a>
+
+    <div class="sidebar-bottom">
+        Personal Finance Manager
+    </div>
+</div>
+
+<main class="main">
+
+    <header>
+        <div>
+            <h1>Dashboard</h1>
+            <p>Welcome back! Here's your financial overview.</p>
+        </div>
+
+        <button onclick="openForm()">+ Add Transaction</button>
+    </header>
+
+    <section class="cards">
+
+        <div class="card">
+            <p>Total Balance</p>
+            <h2 id="balance">₹0</h2>
+            <span>Your available balance</span>
+        </div>
+
+        <div class="card">
+            <p>Total Income</p>
+            <h2 id="income">₹0</h2>
+            <span class="green">Money received</span>
+        </div>
+
+        <div class="card">
+            <p>Total Expenses</p>
+            <h2 id="expense">₹0</h2>
+            <span class="red">Money spent</span>
+        </div>
+
+    </section>
+
+    <section class="content">
+
+        <div class="panel" id="transactions">
+
+            <h3>Recent Transactions</h3>
+
+            <div class="filters">
+
+                <input
+                    type="text"
+                    id="search"
+                    placeholder="Search transactions..."
+                >
+
+                <select id="filter">
+                    <option value="all">All Transactions</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expenses</option>
+                </select>
+
+            </div>
+
+            <div id="transaction-list">
+                <p class="empty">Loading transactions...</p>
+            </div>
+
+        </div>
+
+        <div class="panel" id="analytics">
+
+            <h3>Expense Overview</h3>
+
+            <div id="expense-chart" class="chart">
+                <p class="empty">Loading expense overview...</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="panel form-panel" id="add-expense">
+
+        <h3>Add New Transaction</h3>
+
+        <form id="transaction-form">
+
+            <input
+                type="hidden"
+                id="transaction-id"
+            >
+
+            <input
+                type="text"
+                id="title"
+                placeholder="Transaction title"
+                required
+            >
+
+            <input
+                type="number"
+                id="amount"
+                placeholder="Amount (₹)"
+                min="0.01"
+                step="0.01"
+                required
+            >
+
+            <select id="type" required>
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+            </select>
+
+            <select id="category" required>
+                <option value="Food">Food</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Travel">Travel</option>
+                <option value="Bills">Bills</option>
+                <option value="Salary">Salary</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <input
+                type="date"
+                id="date"
+                required
+            >
+
+            <button type="submit">Save Transaction</button>
+
+        </form>
+
+    </section>
+
+</main>
+
+<script src="/static/js/script.js"></script>
+
+</body>
+</html>
