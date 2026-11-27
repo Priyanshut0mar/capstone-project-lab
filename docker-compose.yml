@@ -1,0 +1,13 @@
+services:
+  expense-tracker:
+    build: .
+    image: expense-tracker:v1
+    container_name: expense-tracker
+    ports:
+      - "5000:5000"
+    volumes:
+      - expense_data:/data
+    restart: unless-stopped
+
+volumes:
+  expense_data:

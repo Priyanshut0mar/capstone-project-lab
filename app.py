@@ -4,8 +4,8 @@ import sqlite3
 from pathlib import Path
 
 app = Flask(__name__)
-DB = Path(__file__).parent / "database.db"
-
+DB = Path("/data/database.db")
+Path("/data").mkdir(parents=True, exist_ok=True)
 
 def get_db():
     conn = sqlite3.connect(DB)
